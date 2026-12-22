@@ -25,6 +25,64 @@ const CONTACT = {
   $('#navToggle').addEventListener('click', () => nav.classList.toggle('open'));
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
+  /* ganti bahasa — memakai Google Translate */
+  const SOURCE = 'id';
+  const LANGS = [
+    ['id', 'Bahasa Indonesia'], ['en', 'English'], ['zh-CN', '简体中文'], ['ja', '日本語'],
+    ['ko', '한국어'], ['ar', 'العربية'], ['fr', 'Français'], ['de', 'Deutsch'], ['es', 'Español'],
+  ];
+  const store = {
+    get() { try { return localStorage.getItem('lang'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('lang', v); } catch (e) { /* penyimpanan diblokir */ } },
+  };
+  const saved = store.get();
+  const current = LANGS.some(([c]) => c === saved) ? saved : SOURCE;
+
+  /* Google Translate membaca bahasa tujuan dari cookie "googtrans" */
+  const setCookie = lang => {
+    const host = location.hostname;
+    const domains = ['', host, '.' + host.split('.').slice(-2).join('.')];
+    const value = lang === SOURCE ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+    domains.forEach(d => {
+      document.cookie = 'googtrans=' + (lang === SOURCE ? '' : '/' + SOURCE + '/' + lang) + value + '; path=/' + (d ? '; domain=' + d : '');
+    });
+  };
+
+  const lang = $('#lang'), langBtn = $('#langBtn'), langMenu = $('#langMenu');
+  const toggleLang = open => { langMenu.hidden = !open; langBtn.setAttribute('aria-expanded', open); };
+  $('#langCode').textContent = current.slice(0, 2).toUpperCase();
+  langMenu.innerHTML = LANGS.map(([c, n]) =>
+    `<li><button type="button" data-lang="${c}" lang="${c}"${c === current ? ' aria-current="true"' : ''}>${n}${c === current ? '<i class="bi bi-check-lg"></i>' : ''}</button></li>`).join('');
+  langBtn.addEventListener('click', () => toggleLang(langMenu.hidden));
+  langMenu.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    toggleLang(false);
+    if (b.dataset.lang === current) return;
+    store.set(b.dataset.lang);
+    setCookie(b.dataset.lang);
+    location.reload(); // muat ulang agar terjemahan bersih dari teks asli
+  });
+  document.addEventListener('click', e => { if (!lang.contains(e.target)) toggleLang(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggleLang(false); });
+
+  setCookie(current);
+  if (current !== SOURCE) { // skrip Google hanya dimuat bila dibutuhkan
+    window.googleTranslateElementInit = () => {
+      new google.translate.TranslateElement({ pageLanguage: SOURCE, autoDisplay: false }, 'google_translate_element');
+      /* cadangan bila cookie tidak tersimpan (mis. dibuka lewat file://) */
+      let tries = 0;
+      const timer = setInterval(() => {
+        const combo = $('.goog-te-combo');
+        if (/translated-/.test(document.documentElement.className) || ++tries > 20) return clearInterval(timer);
+        if (combo && combo.options.length > 1) { combo.value = current; combo.dispatchEvent(new Event('change')); }
+      }, 500);
+    };
+    const s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.body.appendChild(s);
+  }
+
   /* marquee */
   const items = [
     ['bi-palette2', 'Beragam tema'], ['bi-diagram-3', 'Menu & sub menu'], ['bi-layers', 'Bagian halaman'],

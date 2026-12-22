@@ -19,7 +19,7 @@
 <!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo" aria-label="Comprova">
+    <a href="#top" class="logo notranslate" translate="no" aria-label="Comprova">
       <span class="logo-mark"><img src="assets/img/logo-mark.png" alt="" width="256" height="256"></span><img class="logo-word" src="assets/img/logo-wordmark-white.png" alt="Comprova" width="620" height="96">
     </a>
     <nav class="nav-links" aria-label="Menu utama">
@@ -29,8 +29,14 @@
       <a href="#cara">Cara kerja</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#kontak" class="btn btn-accent btn-sm">Hubungi kami</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+    <div class="nav-actions">
+      <div class="lang notranslate" id="lang" translate="no">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Ganti bahasa / Change language"><i class="bi bi-translate"></i><span id="langCode">ID</span><i class="bi bi-chevron-down"></i></button>
+        <ul class="lang-menu" id="langMenu" hidden></ul>
+      </div>
+      <a href="#kontak" class="btn btn-accent btn-sm">Hubungi kami</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+    </div>
   </div>
 </header>
 
@@ -428,7 +434,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="f-top">
-      <a href="#top" class="logo"><span class="logo-mark"><img src="assets/img/logo-mark.png" alt="" width="256" height="256"></span><img class="logo-word" src="assets/img/logo-wordmark-white.png" alt="Comprova" width="620" height="96"></a>
+      <a href="#top" class="logo notranslate" translate="no"><span class="logo-mark"><img src="assets/img/logo-mark.png" alt="" width="256" height="256"></span><img class="logo-word" src="assets/img/logo-wordmark-white.png" alt="Comprova" width="620" height="96"></a>
       <nav class="f-links" aria-label="Menu footer">
         <a href="#fitur">Fitur</a><a href="#tema">Tema</a><a href="#produk">Produk</a><a href="#cara">Cara kerja</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a>
       </nav>
@@ -442,6 +448,7 @@
 
 <div class="lb" id="lb" role="dialog" aria-label="Gambar diperbesar"><button aria-label="Tutup">&times;</button><img alt=""></div>
 
+<div id="google_translate_element" hidden></div>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
