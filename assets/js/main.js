@@ -2,8 +2,8 @@
 
 /* ====== UBAH DI SINI: kontak yang dipakai tombol "Hubungi kami" ====== */
 const CONTACT = {
-  whatsapp: '628123456789',          // nomor WhatsApp, format internasional tanpa + (mis. 6281234567890)
-  email: 'hello@comprova.id',        // alamat email
+  whatsapp: '6285890110216',          // nomor WhatsApp, format internasional tanpa + (mis. 6281234567890)
+  email: 'agusyogandi41@gmail.com', // alamat email
   waMessage: 'Halo, saya tertarik dengan Comprova dan ingin minta demo.',
   mailSubject: 'Minta demo Comprova',
 };
